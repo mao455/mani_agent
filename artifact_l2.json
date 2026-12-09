@@ -1,0 +1,60 @@
+{
+  "task": "ReorientPen-v1",
+  "input_protocol": "official Agent RGB, qpos/qvel and public-model FK; no task extra or privileged state",
+  "validation": {
+    "native_horizon": 300,
+    "paired_episodes_per_policy": 50,
+    "test_seed_source": "independent predeclared holdout 910000-910049; official task-specific list unavailable",
+    "before": {
+      "official_success": 5,
+      "reset_success": 0,
+      "first_score_success": 0,
+      "first_success_held": 0,
+      "ever_success_held": 0,
+      "ever_held": 0,
+      "target_visible_estimate_valid": 34,
+      "episodes": 50,
+      "control_steps": 14088,
+      "distinct_manipulated_pen_initials": 1,
+      "distinct_targets": 50,
+      "initial_error_mean": 63.8075310288028,
+      "final_error_mean": 61.17510813782057,
+      "max_hold_window_s": 0.0
+    },
+    "after": {
+      "official_success": 1,
+      "reset_success": 0,
+      "first_score_success": 0,
+      "first_success_held": 0,
+      "ever_success_held": 0,
+      "ever_held": 0,
+      "target_visible_estimate_valid": 34,
+      "episodes": 50,
+      "control_steps": 14962,
+      "distinct_manipulated_pen_initials": 1,
+      "distinct_targets": 50,
+      "initial_error_mean": 63.8075310288028,
+      "final_error_mean": 63.70022403152114,
+      "max_hold_window_s": 0.0
+    },
+    "grasp_audit": "lift >25mm from reset, thumb plus other finger contact, near palm, continuous >=5 observations",
+    "new_process_reload": true,
+    "post_termination_stability": "unobserved",
+    "paired_reset_checks": {
+      "same_robot_qpos_qvel": 50,
+      "same_manipulated_pen_pose_and_target": 50,
+      "bit_identical_rgb": 47,
+      "other_3_rgb_max_channel_difference": 1
+    },
+    "grasp_and_rotation_conclusion": "No episode satisfied the independent hold criterion. Successful native alignment frames left the pen on its support. This RL run reduced official success from 5/50 to 1/50."
+  },
+  "training": {
+    "task": "L2 ReorientPen-v1",
+    "episodes": 32,
+    "effective_control_steps": 9178,
+    "updates": 4,
+    "protocol_equivalence_to_paper": false
+  },
+  "checkpoint_sha256": "bd94d03723e2d017befd8526a01c98185c806f50001e1cd25ff732336c6567c9",
+  "limitation": "This is a reproducible visual RL inference artifact. Official alignment success alone does not establish in-hand reorientation."
+}
