@@ -1,0 +1,5 @@
+.venv/
+.cache/
+vendor/
+__pycache__/
+*.mp4

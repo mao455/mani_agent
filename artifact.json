@@ -1,0 +1,18 @@
+{
+  "protocol": "official_rgb_v1",
+  "task": "TweezersPickPlace-v1",
+  "status": "experimental contact skill; full task success not established",
+  "files": {
+    ".gitignore": "05bb924f5961f3e9c816ee569cdc0c4efb21c089d2ccbe0f27485bbc7e037824",
+    "run.sh": "16e4b9e8c931cda197fd1c4248049ee269456ef11cc5816cfb9ed3ef655c19a4",
+    "dependencies.json": "d1efe84ed5bfa68fecd8c700907740eaa89423cb15a85373ed33b8eb12b2b9f7",
+    "setup.sh": "d0f3b9d6a0f5144596c7d84a00501b154d2c26bdcc44609cb5ac1ff0c3d31368",
+    "requirements.txt": "e230a1232273ccb7657e7d85ceaf4b7c12294ff46694afdbd868d18d16a464d5",
+    "mani_rgb/__main__.py": "b0e8c18b2337075167be900a712c3af13dad908b51a53b44b5051778d475bbeb",
+    "mani_rgb/policy.py": "7fd7fe222013fa6c79f0f7c1f219459efef02c7f25ad5eb0470b6a0cf64ce87c",
+    "mani_rgb/env.py": "0c90b723d95800f5c2b9f2047b6b3393b965cd66ec033c97626107d3ce532e82",
+    "mani_rgb/vision.py": "59a9461f993fb4ab332ba9d85e6de296de26c536f3bf7637e40ef9bf2187af4d",
+    "mani_rgb/__init__.py": "08a3aa48db904c5784b8f3366f73d242d803554809a43085a50ed4396d7d2b7b",
+    "checkpoints/contact.pt": "80027a97f619412acd0ff4a2ca820fcaf6a740389e019fe9d93aa395f1074865"
+  }
+}

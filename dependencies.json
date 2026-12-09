@@ -1,0 +1,10 @@
+{
+  "ManiLadder-Benchmark": {
+    "url": "https://github.com/HeegerGao/ManiLadder-Benchmark.git",
+    "sha": "936c50effd7ab2e312bcb8cf98d142f6d9a20ef4"
+  },
+  "genesis-maniladder": {
+    "url": "https://github.com/HeegerGao/genesis-maniladder.git",
+    "sha": "d6e605eeb7ad014b5678b2240573ab05466d006b"
+  }
+}

@@ -1,0 +1,7 @@
+numpy==1.26.4
+scipy>=1.14
+torch>=2.2
+opencv-python<4.12
+imageio[ffmpeg]
+libigl==2.5.1
+mujoco>=3.2.5,<3.4
