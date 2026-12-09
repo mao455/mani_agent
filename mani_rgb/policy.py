@@ -13,7 +13,8 @@ class Actor(nn.Module):
  def load(cls,path):
   payload=torch.load(path,map_location='cpu',weights_only=True)
   if payload['protocol']!='official_rgb_v1':raise ValueError('checkpoint protocol mismatch')
-  model=cls();model.load_state_dict(payload['actor']);model.eval();return model
+  with torch.device('cpu'):model=cls()
+  model.load_state_dict(payload['actor']);model.eval();return model
  def save(self,path):torch.save({'protocol':'official_rgb_v1','actor':self.state_dict()},path)
 
 def command(o,position,quaternion,hand,gain=.25):
