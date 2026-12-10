@@ -1,60 +1,142 @@
 {
   "task": "ReorientPen-v1",
-  "input_protocol": "official Agent RGB, qpos/qvel and public-model FK; no task extra or privileged state",
+  "program": "l2_demo_visual_turn_v3_online",
+  "input_protocol": "Official RGB, qpos/qvel, public robot model FK, instruction and causal history only.",
   "validation": {
-    "native_horizon": 300,
-    "paired_episodes_per_policy": 50,
-    "test_seed_source": "independent predeclared holdout 910000-910049; official task-specific list unavailable",
+    "task": "ReorientPen-v1",
+    "evaluation": "new predeclared 50-case independent holdout; native horizon and termination",
+    "program_comparison": "same final executable and asset; only policy weights differ",
+    "distinct_physical_starts_at_1e_6": 1,
+    "physical_coordinate_spread_max": 0.0,
+    "distinct_target_axes_at_1e_6": 50,
+    "post_termination_stability": "unobserved",
+    "extra_horizon_steps": 0,
     "before": {
-      "official_success": 5,
+      "episodes": 50,
+      "official_success": 46,
+      "ever_held": 37,
+      "first_success_held": 33,
+      "ever_success_held": 33,
       "reset_success": 0,
       "first_score_success": 0,
-      "first_success_held": 0,
-      "ever_success_held": 0,
-      "ever_held": 0,
-      "target_visible_estimate_valid": 34,
-      "episodes": 50,
-      "control_steps": 14088,
-      "distinct_manipulated_pen_initials": 1,
-      "distinct_targets": 50,
-      "initial_error_mean": 63.8075310288028,
-      "final_error_mean": 61.17510813782057,
-      "max_hold_window_s": 0.0
+      "held_turn_and_goal_progress": 32,
+      "strict_goal_turn": 30,
+      "target_visual_valid": 50,
+      "initial_error_degrees": {
+        "mean": 61.08208594625909,
+        "min": 28.10977921396517,
+        "max": 89.98170001191686
+      },
+      "final_error_degrees": {
+        "mean": 27.93406724166571,
+        "min": 21.823403526354273,
+        "max": 86.48638125926146
+      },
+      "max_hold_window_s": {
+        "mean": 3.6950000000000007,
+        "min": 0.0,
+        "max": 6.300000000000001
+      },
+      "max_rotation_while_strictly_held_degrees": {
+        "mean": 26.354371830009367,
+        "min": 0.0,
+        "max": 64.30634829362727
+      }
     },
     "after": {
-      "official_success": 1,
+      "episodes": 50,
+      "official_success": 47,
+      "ever_held": 37,
+      "first_success_held": 34,
+      "ever_success_held": 34,
       "reset_success": 0,
       "first_score_success": 0,
-      "first_success_held": 0,
-      "ever_success_held": 0,
+      "held_turn_and_goal_progress": 32,
+      "strict_goal_turn": 31,
+      "target_visual_valid": 50,
+      "initial_error_degrees": {
+        "mean": 61.08208594625909,
+        "min": 28.10977921396517,
+        "max": 89.98170001191686
+      },
+      "final_error_degrees": {
+        "mean": 27.515918274102315,
+        "min": 21.823403526354273,
+        "max": 88.0476267017114
+      },
+      "max_hold_window_s": {
+        "mean": 3.605,
+        "min": 0.0,
+        "max": 6.300000000000001
+      },
+      "max_rotation_while_strictly_held_degrees": {
+        "mean": 26.7628383674474,
+        "min": 0.0,
+        "max": 64.793565953848
+      }
+    },
+    "RL_contribution_paired_counts": {
+      "official_success": 1,
       "ever_held": 0,
-      "target_visible_estimate_valid": 34,
-      "episodes": 50,
-      "control_steps": 14962,
-      "distinct_manipulated_pen_initials": 1,
-      "distinct_targets": 50,
-      "initial_error_mean": 63.8075310288028,
-      "final_error_mean": 63.70022403152114,
-      "max_hold_window_s": 0.0
+      "first_success_held": 1,
+      "ever_success_held": 1,
+      "held_turn_and_goal_progress": 0,
+      "strict_goal_turn": 1
     },
-    "grasp_audit": "lift >25mm from reset, thumb plus other finger contact, near palm, continuous >=5 observations",
-    "new_process_reload": true,
-    "post_termination_stability": "unobserved",
-    "paired_reset_checks": {
-      "same_robot_qpos_qvel": 50,
-      "same_manipulated_pen_pose_and_target": 50,
-      "bit_identical_rgb": 47,
-      "other_3_rgb_max_channel_difference": 1
-    },
-    "grasp_and_rotation_conclusion": "No episode satisfied the independent hold criterion. Successful native alignment frames left the pen on its support. This RL run reduced official success from 5/50 to 1/50."
+    "mean_common_action_abs_difference": 0.0013429635026841425,
+    "reset_pairing": {
+      "all_qpos_qvel_identical": true,
+      "all_physical_identical": true,
+      "all_goals_identical": true,
+      "identical_rgb_hash_pairs": 43
+    }
   },
+  "strict_hold_criterion": "Pen above reset by25mm; thumb plus another finger contact; within20cm of palm; all persist at least5 control observations (0.25s). Evaluator only.",
+  "strict_goal_turn": "Native success while strictly held, plus >=10deg actual pen-axis rotation and >=10deg error reduction during one strict-hold segment.",
   "training": {
-    "task": "L2 ReorientPen-v1",
-    "episodes": 32,
-    "effective_control_steps": 9178,
-    "updates": 4,
-    "protocol_equivalence_to_paper": false
+    "real_episodes": 30,
+    "control_steps": 7447,
+    "updates": 5,
+    "sequential_online_episodes": 18,
+    "sequential_online_steps": 4639,
+    "sequential_online_decisions": 104,
+    "sequential_online_updates": 3,
+    "algorithm": "Gaussian REINFORCE with legal visual/proprioceptive return-to-go; no privileged critic or reward",
+    "paper_protocol_equivalence": false
   },
-  "checkpoint_sha256": "bd94d03723e2d017befd8526a01c98185c806f50001e1cd25ff732336c6567c9",
-  "limitation": "This is a reproducible visual RL inference artifact. Official alignment success alone does not establish in-hand reorientation."
+  "demonstration": {
+    "count": 1,
+    "source": "https://huggingface.co/datasets/Linslab/ManiLadder_Dataset/resolve/main/ReorientPen-v1/traj_0.h5",
+    "runtime_asset": "mani_l2/assets/grasp_prefix.npz",
+    "runtime_fields": [
+      "actions",
+      "qpos"
+    ],
+    "actions": 180,
+    "qpos_observations": 181,
+    "asset_sha256": "1a06efdb878f275106ec83eb1f8521f250aaba41094161a6cc8c916560c2fe69"
+  },
+  "checkpoint_sha256": "6ac93017f89da0353518db6b360f8d19884545682882e0d615662d3437b34cb1",
+  "limitations": [
+    "Only one native robot/physical pen start and50 target axes tested.",
+    "13/50 terminate in the target-independent grasp prefix without strict held success.",
+    "The paired RL improvement is1/50; not sufficient evidence for a general learning benefit.",
+    "Post-native-termination stability is unobserved.",
+    "Fresh OS installation not verified; validated against existing pinned research dependencies."
+  ],
+  "new_process_reload": true,
+  "replication_five_predeclared_pairs": {
+    "all_outcome_classifications_match": true,
+    "strict_turn_before": 3,
+    "strict_turn_after": 3,
+    "denominator_each": 5
+  },
+  "only_improved_case_replication": {
+    "seed": 927048,
+    "additional_pairs": 3,
+    "before_strict_success": 0,
+    "after_strict_success": 3,
+    "selected_after_primary_evaluation": true,
+    "new_independent_targets": 0
+  }
 }
