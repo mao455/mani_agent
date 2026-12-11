@@ -1,0 +1,31 @@
+{
+  "task": "TweezersPickPlace-v1",
+  "method": "Initial topRGB object alignment and publicURDF FK feedback over a legal demonstration replay; optional learned conditioned contact residual",
+  "weights_selected": "before",
+  "method_evidence": "Same-development four cases replay0/4 to feedback3/4, with mixed5mm/10mm. G08 final sameprogram weight comparison separately recorded.",
+  "rl_attribution": {
+    "before": 5,
+    "after": 5
+  },
+  "formal_extension": "pending; user-defined independent tool/cube XYuniform+-1cm, native others",
+  "sources": {
+    "actions": "official demo00@a2163be; same asset as complete replay",
+    "reference_robot": "our legal T02 development qpos and publicURDF FK; no scorer or object truth",
+    "reference_pixels": "T02 first topRGB; estimated depth from multiviewRGB",
+    "robot": "public PandaLEAP URDF@936c50ef"
+  },
+  "frozen_inference_hashes": {
+    "reference.json": "58584ec2441a38f9470feca9542b86618db817fc291233d27406d133bbf21073",
+    "__main__.py": "0cc8a1c1c0fae56e19bbce253afec314f130106cb5d6e12f0147ddbe58c8d3da",
+    "reference_robot.npz": "576d7d219d027d84f0d92fb6e99e86dceecfdbb8837ef8c9b3b0d696425ad1f0",
+    "robot.urdf": "8d88fa2dcb892c1699032bbb9ceb039ef712279a188802ce6c7493d797662274",
+    "vision.py": "59a9461f993fb4ab332ba9d85e6de296de26c536f3bf7637e40ef9bf2187af4d",
+    "__init__.py": "9e880b2929329873cceb04e635e09f31d5681015ec6ed698047ecbf31fb660d9",
+    "dof_names.json": "0c9e3c3b314d457623bf585e7aed1ca92054d1413820b8ab03b269fac4e0a770",
+    "actions.npy": "cd86a3a65d523c2ae52f10fa13f386ed38a88c55e176426099520bc49b41c8f6",
+    "public_fk.py": "8f512bcc7178dad7dc224b6f144d71524db34eb212113d1243f9351197f46a76",
+    "controller.py": "7727461b7333e257db404cba388dc5a57f5406d6df6e9ee322894158064d549e",
+    "weights.npy": "4d1e5956455685c887b842ecbbb89358d53fe3baa8a2d982ecf3baac843dbea8"
+  },
+  "private_material_not_published": "trainer, rewards, audits, test episode logs"
+}
