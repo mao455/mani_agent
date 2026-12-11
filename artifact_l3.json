@@ -1,0 +1,37 @@
+{
+  "task": "TweezersPickPlace-v1",
+  "policy": "full authorized demo_00 actions, 511x22 at20Hz",
+  "provenance": {
+    "url": "https://huggingface.co/Linslab/ManiLadder_Models/resolve/a2163be1b4184af0ce8d04f9938db02fc8a553d7/astra/TweezersPickPlace-v1/demonstrations_readonly/demo_00.h5",
+    "sha256": "34300794bdfd8ba47f57dcc562327b0a430fb8d5ceb5e21d7ff06cae3fad2125",
+    "bytes": 131666531,
+    "wall_s": 23.530794566991972,
+    "allowed": [
+      "actions",
+      "obs/agent/qpos",
+      "obs/agent/qvel",
+      "obs/sensor_data/*/rgb"
+    ]
+  },
+  "extraction": "h5 actions dataset only; float32 native commands; exact equality to private frozen_v1 actions asset",
+  "actions_sha256": "cd86a3a65d523c2ae52f10fa13f386ed38a88c55e176426099520bc49b41c8f6",
+  "input_contract": "RGB front,left,top,robot and raw qpos/qvel. First policy observation after trusted zero action at native step1. No seed, scorer or simulator TCP input. Own elapsed step selects action.",
+  "action_contract": "6 EE delta commands +16 hand joint deltas; official IK/PD and scaling/clipping only. Demo row0 at native actionstep2.",
+  "feedback": "No task-level visual feedback. Native IK and joint PD give low-level servo feedback.",
+  "attribution": "Demonstration supplies dexterous coordination; agent selected, connected and validated. New RL updates0.",
+  "native_validation": {
+    "executor": "local reconstructed public entry, historical private environment unverified",
+    "configuration": "native zero offsets, version936c50ef + Genesisd6e605ee",
+    "test_list": "970000..970049",
+    "success": "native function and native early termination,600steps includinghold",
+    "ours": 50,
+    "baseline_released_frozen_astra": 0,
+    "denominator": 50,
+    "distinct_physical_initial_states": 1
+  },
+  "extension_validation": "pending; no robustness claim yet",
+  "legacy": {
+    "run_l3_legacy.sh": "mani_rgb +checkpoints/contact.pt; historical development only, not source of 50/50. Known legacy timing/termination/TCP/hand-order issues; not aligned comparison entry.",
+    "run_l2.sh": "historical L2 public entry; local paired L2 v2 used a separate trusted hold evaluator. Do not equate this old runner to paired evaluator."
+  }
+}
