@@ -28,7 +28,34 @@
     ],
     "historical_environment_equivalence": "unverified"
   },
-  "formal_validation": "50 fresh paired instances running; no formal claim yet",
+  "formal_validation": {
+    "task": "FitnessBall-v1",
+    "scope": "public936c50ef+Genesisd6e605ee native task,1400steps,no extra perturbation; historical private environment unverified",
+    "test_list": [
+      1002000,
+      1002049
+    ],
+    "n_each": 50,
+    "ours_native_success": 50,
+    "author_native_success": 50,
+    "cells_both_ours_only_author_only_neither": [
+      50,
+      0,
+      0,
+      0
+    ],
+    "difference_pp": 0.0,
+    "mcnemar_two_sided_exact_p": 1.0,
+    "significant_lead": false,
+    "paired_initial_input_equality": true,
+    "distinct_reset_ball_pairs": 1,
+    "distinct_reset_robot_qpos": 1,
+    "candidate": "authorized complete1181actiondemo replay; no learned actor or task-level visualfeedback",
+    "new_l4_rl_updates": 0,
+    "method_contribution": "reuse of legal replay method/runner, task-specific authorized official actions; no from-scratch learning or L3 hand-skill transfer claim",
+    "source_exposure": "Broad environment-header inspection displayed co-located expert keyframe constants; not used in any policy. Policy is bitwise official authorized actions. Do not claim no source exposure or full original development protocol equivalence.",
+    "posttermination_stability": "unobserved"
+  },
   "method": "reuse of legal complete-demonstration replay method from L3, task-specific authorized actions; not reuse of L3 hand action sequence",
   "new_l4_rl_updates": 0,
   "feedback": "nativeIK/PD servo only; no object-level feedback in this policy",
@@ -40,5 +67,6 @@
     "native_success": true,
     "actions_and_proprio_match_private_run_bitwise": true,
     "installation_scope": "clean source checkout, existing pinned dependencies"
-  }
+  },
+  "physical_diagnostic_note": "Independent physical diagnostics and any posthoc measurement review are kept in the private evidence package; native success is the benchmark metric, not a per-frame grasp guarantee."
 }
