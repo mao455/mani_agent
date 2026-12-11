@@ -1,0 +1,37 @@
+{
+  "task": "FitnessBall-v1",
+  "policy": "authorized demo00 full1181x22 action replay at20Hz",
+  "source": {
+    "url": "https://huggingface.co/Linslab/ManiLadder_Models/resolve/a2163be1b4184af0ce8d04f9938db02fc8a553d7/astra/FitnessBall-v1/demonstrations_readonly/demo_00.h5",
+    "sha256": "39015c2d52750b0dff3c3ded61ab9b1fe779a7f45176d2c81c6dc0d9c994cf56",
+    "bytes": 57303186,
+    "allowed_fields": [
+      "actions",
+      "obs/agent/qpos",
+      "obs/agent/qvel",
+      "obs/sensor_data/*/rgb"
+    ],
+    "wall_s": 11.398436001007212
+  },
+  "development_validation": {
+    "scope": "native public936c50ef +Genesisd6e605ee, no perturbations",
+    "executor": "local reconstructed trusted evaluator",
+    "seeds": [
+      1001000,
+      1001001
+    ],
+    "native_success": 2,
+    "n": 2,
+    "steps": [
+      1157,
+      1157
+    ],
+    "historical_environment_equivalence": "unverified"
+  },
+  "formal_validation": "50 fresh paired instances running; no formal claim yet",
+  "method": "reuse of legal complete-demonstration replay method from L3, task-specific authorized actions; not reuse of L3 hand action sequence",
+  "new_l4_rl_updates": 0,
+  "feedback": "nativeIK/PD servo only; no object-level feedback in this policy",
+  "input": "four nativeRGB,qpos/qvel; first after trustedzero hold1 included in1400; demo row0 then; native success ends immediately",
+  "source_exposure": "Environment-header inspection displayed co-located expert keyframe constants; none used in policy. Policy actions match separately authorizeddemo bitwise. No full original development protocol equivalence claimed."
+}
