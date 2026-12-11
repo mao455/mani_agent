@@ -7,7 +7,67 @@
     "before": 5,
     "after": 5
   },
-  "formal_extension": "pending; user-defined independent tool/cube XYuniform+-1cm, native others",
+  "formal_extension": {
+    "scope": "our user-authorized extension: independent tool/cube XYuniform +/-1cm; native remaining configuration unchanged",
+    "test_list": "990000..990049",
+    "executor": "local shared public native entry",
+    "ours_native_success": 40,
+    "complete_replay_success": 10,
+    "frozen_author_success": 0,
+    "n_each": 50,
+    "comparisons": [
+      {
+        "candidate": "improved",
+        "baseline": "author",
+        "cells_both_candidate_only_baseline_only_neither": [
+          0,
+          40,
+          0,
+          10
+        ],
+        "candidate_success": 40,
+        "baseline_success": 0,
+        "n_each": 50,
+        "difference_pp": 80.0,
+        "two_sided_exact_mcnemar_p": 1.8189894035458565e-12,
+        "significant_lead": true
+      },
+      {
+        "candidate": "replay",
+        "baseline": "author",
+        "cells_both_candidate_only_baseline_only_neither": [
+          0,
+          10,
+          0,
+          40
+        ],
+        "candidate_success": 10,
+        "baseline_success": 0,
+        "n_each": 50,
+        "difference_pp": 20.0,
+        "two_sided_exact_mcnemar_p": 0.001953125,
+        "significant_lead": true
+      },
+      {
+        "candidate": "improved",
+        "baseline": "replay",
+        "cells_both_candidate_only_baseline_only_neither": [
+          8,
+          32,
+          2,
+          8
+        ],
+        "candidate_success": 40,
+        "baseline_success": 10,
+        "n_each": 50,
+        "difference_pp": 60.0,
+        "two_sided_exact_mcnemar_p": 6.938353180885315e-08,
+        "significant_lead": true
+      }
+    ],
+    "strict_tool_transport": 48,
+    "historical_environment": "unverified"
+  },
   "sources": {
     "actions": "official demo00@a2163be; same asset as complete replay",
     "reference_robot": "our legal T02 development qpos and publicURDF FK; no scorer or object truth",

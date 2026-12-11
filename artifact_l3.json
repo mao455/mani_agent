@@ -29,7 +29,15 @@
     "denominator": 50,
     "distinct_physical_initial_states": 1
   },
-  "extension_validation": "pending; no robustness claim yet",
+  "extension_validation": {
+    "scope": "our user-authorized independent tool/cube XY+-1cm, other native configuration",
+    "seeds": "990000..990049",
+    "policy": "unchanged complete demonstration replay",
+    "native_success": 10,
+    "n": 50,
+    "author_frozen_native_success": 0,
+    "strict_tool_transport": 20
+  },
   "legacy": {
     "run_l3_legacy.sh": "mani_rgb +checkpoints/contact.pt; historical development only, not source of 50/50. Known legacy timing/termination/TCP/hand-order issues; not aligned comparison entry.",
     "run_l2.sh": "historical L2 public entry; local paired L2 v2 used a separate trusted hold evaluator. Do not equate this old runner to paired evaluator."

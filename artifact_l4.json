@@ -33,5 +33,12 @@
   "new_l4_rl_updates": 0,
   "feedback": "nativeIK/PD servo only; no object-level feedback in this policy",
   "input": "four nativeRGB,qpos/qvel; first after trustedzero hold1 included in1400; demo row0 then; native success ends immediately",
-  "source_exposure": "Environment-header inspection displayed co-located expert keyframe constants; none used in policy. Policy actions match separately authorizeddemo bitwise. No full original development protocol equivalence claimed."
+  "source_exposure": "Environment-header inspection displayed co-located expert keyframe constants; none used in policy. Policy actions match separately authorizeddemo bitwise. No full original development protocol equivalence claimed.",
+  "clean_checkout_validation": {
+    "seed": 1001000,
+    "steps": 1157,
+    "native_success": true,
+    "actions_and_proprio_match_private_run_bitwise": true,
+    "installation_scope": "clean source checkout, existing pinned dependencies"
+  }
 }
